@@ -193,6 +193,11 @@ def keygen(hostname: str, username: str, password: str, *, verify_tls: bool = Tr
     """
     import httpx
 
+    from app.core.schema_utils import validate_host
+
+    # Addresses that did not come through the request schemas (rows synced
+    # from Panorama, older rows) get the same format check here.
+    hostname = validate_host(hostname)
     url = f"https://{hostname}/api/"
     params = {"type": "keygen", "user": username, "password": password}
     with httpx.Client(verify=verify_tls, timeout=15.0) as client:

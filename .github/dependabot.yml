@@ -25,18 +25,19 @@ updates:
     labels:
       - "dependencies"
     groups:
+      # celery pins the redis client range through kombu[redis], so these
+      # cannot move one at a time: a celery minor can require a redis major
+      # (5.7.0 needed redis >= 6.4) and the reverse. Declared before
+      # python-minor-patch so it wins for these three.
+      celery-stack:
+        patterns:
+          - "celery"
+          - "kombu"
+          - "redis"
       python-minor-patch:
         update-types:
           - "minor"
           - "patch"
-    ignore:
-      # celery[redis] pulls in kombu[redis], which caps redis below 8.x. A
-      # redis major bump therefore dies at `pip install` before a single test
-      # runs, and nothing in this repo can fix it — it needs an upstream
-      # Celery release. Drop this ignore once Celery supports redis 8.
-      - dependency-name: "redis"
-        update-types:
-          - "version-update:semver-major"
 
   # --- React frontend ---
   - package-ecosystem: "npm"

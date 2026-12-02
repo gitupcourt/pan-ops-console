@@ -78,6 +78,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
+    # Only offer image tags that have been published for a week.
+    cooldown:
+      default-days: 7
     labels:
       - "dependencies"
 
@@ -86,5 +89,8 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
+    # Only offer image tags that have been published for a week.
+    cooldown:
+      default-days: 7
     labels:
       - "dependencies"

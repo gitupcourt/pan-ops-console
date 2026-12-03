@@ -12,7 +12,7 @@ RUN npm run build
 # Runtime: nginx-unprivileged image — listens on 8080 and runs as UID 101
 # (nginx) out of the box. No CAP_NET_BIND_SERVICE needed; satisfies the
 # k8s PodSecurityStandards `restricted` profile.
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 
 # Drop the stock default.conf and ship our SPA-friendly config.
 USER root

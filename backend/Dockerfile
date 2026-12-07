@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 # Don't write .pyc next to source — saves disk and survives a read-only root FS
 # when we eventually toggle that on. Don't buffer stdout/stderr so pod logs are

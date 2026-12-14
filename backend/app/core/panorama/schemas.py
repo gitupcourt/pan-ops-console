@@ -5,7 +5,7 @@ from datetime import datetime
 from pydantic import BaseModel, Field, field_validator
 
 from app.core.devices.schemas import AuthFromApiKey, AuthFromUserpass
-from app.core.schema_utils import ensure_utc
+from app.core.schema_utils import ensure_utc, validate_host
 
 
 class PanoramaCreate(BaseModel):
@@ -14,6 +14,11 @@ class PanoramaCreate(BaseModel):
     verify_tls: bool = True
     # Required at create time. Optional on PATCH (omit to keep the existing key).
     auth: AuthFromUserpass | AuthFromApiKey | None = Field(default=None, discriminator="mode")
+
+    @field_validator("hostname")
+    @classmethod
+    def _host(cls, v):
+        return validate_host(v)
 
 
 class PanoramaRead(BaseModel):

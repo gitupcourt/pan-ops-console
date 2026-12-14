@@ -33,3 +33,6 @@ build/
 
 # Session brief for AI agents — must not be committed to public repos
 CLAUDE.md
+
+# Written by backend/tests/conftest.py on every test run
+backend/tests/fake_metrics.yaml

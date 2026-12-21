@@ -1,7 +1,7 @@
 # Dev image — Vite dev server with HMR. Used by Tilt and by anyone running
 # the source-level dev loop via docker compose. Hardened to match prod:
 # runs as a non-root user (10001) so PodSecurity restricted accepts it.
-FROM node:20-alpine
+FROM node:25-alpine
 
 # Predictable non-root UID, matching the backend's runtime user. Even though
 # vite dev is launched in dev contexts, we keep the hardening posture

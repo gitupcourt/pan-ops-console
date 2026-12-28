@@ -12,7 +12,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 from app.core.devices.models.enums import DeviceSource, HARole
-from app.core.schema_utils import ensure_utc
+from app.core.schema_utils import ensure_utc, validate_host
 
 
 # ---------- Credential payloads (used inline in Device/Panorama create/update) ----------
@@ -40,6 +40,19 @@ class DeviceCreate(BaseModel):
     polling_enabled: bool = True
     # Required on create when proxy_via_panorama=false. Optional on PATCH.
     auth: AuthFromUserpass | AuthFromApiKey | None = Field(default=None, discriminator="mode")
+
+    @field_validator("hostname")
+    @classmethod
+    def _host(cls, v):
+        return validate_host(v)
+
+    @field_validator("ip_address")
+    @classmethod
+    def _ip(cls, v):
+        # Used as the connection target when set, so it gets the same check.
+        if v is None or not v.strip():
+            return None
+        return validate_host(v)
 
 
 class SerialReplace(BaseModel):

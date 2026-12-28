@@ -162,6 +162,14 @@ def _load_env_providers() -> dict[str, OIDCProviderConfig]:
         client_secret = _g("CLIENT_SECRET")
         if not (issuer and client_id and client_secret):
             continue
+        try:
+            # Same rule the admin API applies to DB-backed providers.
+            from app.core.auth.schemas import _validate_issuer_url
+
+            issuer = _validate_issuer_url(issuer)
+        except ValueError as exc:
+            log.warning("ignoring OIDC provider %r from environment: %s", name.lower(), exc)
+            continue
         display_name = _g("DISPLAY_NAME") or name.title()
         scopes_raw = _g("SCOPES") or "openid email profile"
         scopes = [s for s in scopes_raw.split() if s]
